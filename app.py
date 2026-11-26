@@ -53,6 +53,7 @@ async def cadastrar(request: Request, authorization: str = Header(default='')):
     try:
         dados_token = jwt.decode(partes[1], CHAVE, algorithms=['HS256'], options={'require': ['exp', 'sub']})
         if dados_token['sub'] != USUARIO:
+            
             return erro(401, 'Token invalido')
     except jwt.InvalidTokenError:
         return erro(401, 'Token invalido')
