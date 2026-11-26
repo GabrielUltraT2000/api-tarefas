@@ -26,6 +26,8 @@ Documentação: http://127.0.0.1:8000/docs
 
 ## Funcionalidades
 
+
+
 | Método | Rota | Função |
 |---|---|---|
 | POST | /login | Autenticar usuário |
