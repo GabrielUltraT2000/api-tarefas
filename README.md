@@ -1,6 +1,6 @@
 # API de gerenciamento de tarefas
 
-Integrantes: Gabriel [sobrenome] e [nome do outro integrante].
+Integrantes: Gabriel Dantas.
 
 API REST desenvolvida em Python com FastAPI e autenticação JWT. As tarefas são armazenadas em memória e reiniciam com o servidor.
 
