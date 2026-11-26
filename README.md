@@ -1,10 +1,14 @@
-# API de gerenciamento de tarefas
+# API de Tarefas
 
-Integrantes: Gabriel Dantas.
+Aluno: Gabriel Dantas
 
-API REST desenvolvida em Python com FastAPI e autenticação JWT. As tarefas são armazenadas em memória e reiniciam com o servidor.
+## Sobre o projeto
 
-## Executar no Windows
+API criada em Python utilizando FastAPI para consultar e cadastrar tarefas. O cadastro é protegido por autenticação JWT.
+
+## Como executar
+
+No terminal do VS Code, execute:
 
 ```powershell
 python -m venv .venv
@@ -12,34 +16,25 @@ python -m venv .venv
 .venv\Scripts\python.exe -m uvicorn app:app --reload
 ```
 
-Endereço: http://127.0.0.1:8000. Documentação interativa: http://127.0.0.1:8000/docs.
+Acesse: http://127.0.0.1:8000/docs
 
-## Rotas
+## Rotas da API
 
-| Método | Rota | Autenticação | Resultado |
-|---|---|---|---|
-| POST | /login | Não | 200 ou 401 |
-| GET | /tarefas | Não | 200 |
-| POST | /tarefas | Bearer JWT | 201, 400 ou 401 |
+- POST /login: realiza o login e gera um token.
+- GET /tarefas: mostra as tarefas cadastradas.
+- POST /tarefas: cadastra uma nova tarefa utilizando o token.
 
-No Bruno, crie uma requisição POST para /login com corpo JSON:
+## Login para teste
 
-```json
-{"usuario":"admin","senha":"123456"}
-```
+Usuario: admin
+Senha: 123456
 
-Copie o campo token retornado. Para consultar, use GET /tarefas. Para cadastrar, use POST /tarefas, com cabeçalho Authorization: Bearer seguido de um espaço e do token. Corpo JSON:
+Os testes das requisições foram realizados utilizando o Bruno.
 
-```json
-{"titulo":"Revisar os testes da API"}
-```
-
-A senha de demonstração é verificada por hash PBKDF2. O token expira em uma hora e a chave é gerada ao iniciar o servidor. Não use as credenciais de demonstração em produção.
-
-## Testes
+## Testes automatizados
 
 ```powershell
 .venv\Scripts\python.exe -m pytest -v
 ```
 
-Os seis testes verificam login correto e incorreto, consulta, cadastro sem token, cadastro autenticado e título vazio ou ausente. Tire uma captura da execução no seu computador para entregar.
+Foram realizados seis testes para verificar o funcionamento da API, incluindo situações de sucesso e erro.
